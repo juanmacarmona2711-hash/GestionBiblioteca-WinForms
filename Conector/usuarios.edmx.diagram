@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9daac7238268400a825d047b18ee30a4" Name="Diagram1">
+        <EntityTypeShape EntityType="BibliotecaAnalfabetaModel.usuarios" Width="1.5" PointX="1" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="BibliotecaAnalfabetaModel.lectores" Width="1.5" PointX="3.375" PointY="3.75" />
+        <EntityTypeShape EntityType="BibliotecaAnalfabetaModel.libros" Width="1.5" PointX="3.375" PointY="1.125" />
+        <EntityTypeShape EntityType="BibliotecaAnalfabetaModel.prestamos" Width="1.5" PointX="5.625" PointY="1" />
+        <AssociationConnector Association="BibliotecaAnalfabetaModel.FK__prestamos__ident__52593CB8" />
+        <AssociationConnector Association="BibliotecaAnalfabetaModel.FK__prestamos__codig__534D60F1" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

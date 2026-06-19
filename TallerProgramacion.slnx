@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Conector/Conector.csproj" Id="b0fd74ef-bb93-4151-b440-a8d9e0aaa9ef" />
+  <Project Path="Escritorio/Escritorio.csproj" Id="02f23c35-b53e-4484-a620-d2ee1277eb6f" />
+  <Project Path="SitioWeb/WebBiblioteca.csproj" Id="be66b0d3-542e-494b-8ccd-327ddfaa72f6" />
+  <Project Path="TallerApi/TallerApi.csproj" Id="d83ee937-ca26-4b4e-9f04-92c1523a41d5" />
+</Solution>

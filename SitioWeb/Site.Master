@@ -1,0 +1,84 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="WebBiblioteca.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biblioteca La Analfabeta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f4f6f9; }
+        .navbar-brand { font-weight: 700; letter-spacing: 1px; }
+        .sidebar { min-height: calc(100vh - 56px); background: #2c3e50; padding-top: 20px; }
+        .sidebar .nav-link { color: #bdc3c7; padding: 10px 20px; border-radius: 6px; margin: 2px 8px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #3498db; color: white; }
+        .sidebar .nav-link i { width: 20px; }
+        .sidebar .nav-section { color: #7f8c8d; font-size: 11px; text-transform: uppercase;
+                                 padding: 10px 20px 4px; letter-spacing: 1px; }
+        .main-content { padding: 25px; }
+        .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.08); border-radius: 10px; }
+        .card-header { border-radius: 10px 10px 0 0 !important; font-weight: 600; }
+        .btn-primary { background: #3498db; border-color: #3498db; }
+        .btn-primary:hover { background: #2980b9; border-color: #2980b9; }
+        .tabla-libros img { width: 50px; height: 65px; object-fit: cover; border-radius: 4px; }
+        .badge-disponible { background-color: #27ae60; }
+        .badge-prestado { background-color: #e74c3c; }
+        .user-info { color: #ecf0f1; font-size: 13px; }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form runat="server">
+  
+        <nav class="navbar navbar-dark bg-dark px-3">
+            <a class="navbar-brand" href="~/Default.aspx" runat="server">
+                <i class="fas fa-book-open me-2"></i>Biblioteca La Analfabeta
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="user-info">
+                    <i class="fas fa-user-circle me-1"></i>
+                    <asp:Label ID="lblUsuario" runat="server" />
+                    &nbsp;|&nbsp;
+                    <asp:Label ID="lblRol" runat="server" CssClass="badge bg-secondary" />
+                </span>
+                <asp:LinkButton ID="btnSalir" runat="server" CssClass="btn btn-sm btn-outline-light"
+    OnClick="btnSalir_Click" CausesValidation="false">
+    <i class="fas fa-sign-out-alt me-1"></i>Salir
+</asp:LinkButton>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+            
+                <div class="col-md-2 sidebar d-none d-md-block">
+                    <div class="nav-section">Consultas</div>
+                    <a href="ConsultaLibro.aspx" class="nav-link">
+                        <i class="fas fa-search me-2"></i>Buscar Libro
+                    </a>
+                    <a href="MaestroDetalle.aspx" class="nav-link">
+                        <i class="fas fa-list me-2"></i>Maestro-Detalle
+                    </a>
+                    <a href="Vista.aspx" class="nav-link">
+                        <i class="fas fa-eye me-2"></i>Vista General
+                    </a>
+                    <asp:Panel ID="pnlBibliotecario" runat="server">
+                        <div class="nav-section mt-3">Novedades</div>
+                        <a href="Prestamo.aspx" class="nav-link">
+                            <i class="fas fa-hand-holding-heart me-2"></i>Préstamos
+                        </a>
+                    </asp:Panel>
+                </div>
+
+        
+                <div class="col-md-10 main-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </div>
+            </div>
+        </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</body>
+</html>
